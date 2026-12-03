@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trek Details | Himvanta Expertise - Srinagar Garhwal</title>
         <link rel="icon" type="image/jpeg" href="assets/LOGO.jpeg">
+    <link rel="stylesheet" href="css/tiers.css">
+    <link rel="stylesheet" href="css/reviews.css">
     <link rel="apple-touch-icon" href="assets/LOGO.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -338,6 +340,7 @@
     <div class="container hero-info-content">
         <div class="hero-meta-data">
             <span class="meta-tag" id="trekBadge">Expedition</span>
+            <span class="meta-tag" id="trekAltTag" style="display:none; background:#e8f4f8;"></span>
             <span class="meta-tag" style="background: rgba(255,255,255,0.1); color: #fff; border: 1px solid #fff;">Garhwal Himalayas · Uttarakhand</span>
         </div>
         <h1 id="trekTitle">Loading Adventure...</h1>
@@ -367,13 +370,19 @@
                 <p><i class="fas fa-check-circle" style="color: #27ae60; margin-right: 10px;"></i> Local Route Support</p>
             </div>
         </div>
+
+        <div class="info-card" id="reviews">
+            <h2>Trekker Reviews</h2>
+            <div id="reviewsTrek" style="margin-top: 30px;"></div>
+        </div>
     </div>
 
     <aside class="sidebar-right">
         <div class="sticky-sidebar">
             <div class="booking-widget">
+                <div id="tierBox"></div>
                 <span style="font-weight: 700; opacity: 0.8;">Cost per Person</span>
-                <h2 class="widget-price" id="trekPrice">₹0</h2>
+                <h2 class="widget-price tier-price" id="trekPrice">₹0</h2>
                 <ul class="feature-list">
                     <li><i class="fas fa-mountain"></i> Expert Local Guides</li>
                     <li><i class="fas fa-briefcase-medical"></i> Wilderness First Aid</li>
@@ -467,7 +476,9 @@
     </div>
 </footer>
 
+<script src="js/tiers.js"></script>
 <script src="js/app.js"></script>
+<script src="js/reviews.js"></script>
 <script>
     window.addEventListener('scroll', () => {
         const nav = document.getElementById('navbar');
@@ -483,6 +494,9 @@
             window.location.href = 'admin.html';
         }
     });
+    // Reviews for this trek
+    HimReviews.mount('#reviewsTrek', { mode: 'trek', trekId: new URLSearchParams(location.search).get('id') || '' });
+
     // Accordion Logic
     document.addEventListener('click', function(e) {
         if (e.target.closest('.acc-header')) {

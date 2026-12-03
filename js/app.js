@@ -21,6 +21,7 @@ const AppConfig = {
 
 let activeTrekName = "";
 let activeTrekPrice = 0;
+let activeTrekTier = "Standard";
 let cloudDB;
 let launchLock = false; // The Crash Guard
 
@@ -113,18 +114,23 @@ function renderTreks(toursEntries, targetId, limit) {
         const safeTitle = (trek.title || "Adventure").replace(/'/g, "\\'"); 
         const trekImg = trek.img || trek.image || AppConfig.placeholders.img;
 
+        const pr = itpPrices(trek);
+        const tierLink = `itinerary.html?id=${id}`;
+
         return `
-        <div class="package-card" style="background:#fff; border-radius:25px; overflow:hidden; box-shadow:0 15px 35px rgba(0,0,0,0.05); margin-bottom:30px; border:1px solid #eee;">
+        <div class="package-card tier-card" data-tier="Standard" data-standard="${pr.standard}" data-deluxe="${pr.deluxe}" style="background:#fff; border-radius:25px; overflow:hidden; box-shadow:0 15px 35px rgba(0,0,0,0.05); margin-bottom:30px; border:1px solid #eee;">
             <div style="position:relative; height:280px; overflow:hidden;">
                 <img src="${trekImg}" style="width:100%; height:100%; object-fit:cover;">
-                <div style="position:absolute; top:20px; right:20px; background:rgba(30,30,45,0.95); color:#FFB800; padding:10px 22px; border-radius:50px; font-weight:800;">₹${Number(cleanPrice).toLocaleString('en-IN')}</div>
+                <div style="position:absolute; top:20px; right:20px; background:rgba(30,30,45,0.95); color:#FFB800; padding:10px 22px; border-radius:50px; font-weight:800;"><span class="tier-price">₹${pr.standard.toLocaleString('en-IN')}</span></div>
+                ${itpAltChip(trek).replace('class="alt-chip"', 'class="alt-chip card-alt"')}
             </div>
             <div style="padding:30px;">
                 <h3 style="margin-bottom:12px; font-size:1.6rem;">${trek.title || 'Quest'}</h3>
                 <p style="color:#666; font-size:0.95rem; line-height:1.6;">${trek.desc ? trek.desc.substring(0, 95) : AppConfig.placeholders.desc}...</p>
-                <div style="display:flex; gap:15px; margin-top:25px;">
-                    <a href="itinerary.html?id=${id}" style="flex:1.2; background:#1E1E2D; color:#fff; text-align:center; padding:15px; border-radius:14px; text-decoration:none; font-weight:700;">Details</a>
-                    <button onclick="openBookingDirect('${safeTitle}', '${cleanPrice}')" style="flex:1; background:#FFB800; border:none; padding:15px; border-radius:14px; font-weight:800; cursor:pointer;">Reserve</button>
+                ${itpTierToggle()}
+                <div style="display:flex; gap:15px; margin-top:20px;">
+                    <a href="${tierLink}" data-tier-link style="flex:1.2; background:#1E1E2D; color:#fff; text-align:center; padding:15px; border-radius:14px; text-decoration:none; font-weight:700;">Details</a>
+                    <button onclick="reserveFromCard(this, '${safeTitle}')" style="flex:1; background:#FFB800; border:none; padding:15px; border-radius:14px; font-weight:800; cursor:pointer;">Reserve</button>
                 </div>
             </div>
         </div>`;
@@ -237,6 +243,23 @@ function renderItinerarySystem(toursEntries) {
         if (el) el.innerText = val;
     });
 
+    // Altitude tag + Standard/Deluxe toggle
+    const alt = itpAltitude(trek);
+    const altTag = document.getElementById('trekAltTag');
+    if (altTag && alt) { altTag.innerHTML = `<i class="fas fa-mountain"></i> ${alt}`; altTag.style.display = 'inline-block'; }
+
+    const widget = document.querySelector('.booking-widget');
+    const tierBox = document.getElementById('tierBox');
+    if (widget && tierBox) {
+        const pr = itpPrices(trek);
+        widget.dataset.standard = pr.standard;
+        widget.dataset.deluxe = pr.deluxe;
+        widget.dataset.tier = 'Standard';
+        tierBox.innerHTML = itpTierToggle();
+        window.itpOnTierChange = (tier, price) => { activeTrekTier = tier; activeTrekPrice = price; };
+        if (params.get('tier') === 'Deluxe') tierBox.querySelector('[data-tier="Deluxe"]').click();
+    }
+
     const hero = document.getElementById('packageHero');
     if (hero && (trek.img || trek.image)) hero.style.backgroundImage = `url('${trek.img || trek.image}')`;
 
@@ -264,12 +287,12 @@ function handleFormSubmission(e) {
     const date = document.getElementById('trekDate').value;
     const total = group * activeTrekPrice;
 
-    const message = `🏔️ *NEW RESERVATION - ITP*\n\n📍 *Adventure:* ${activeTrekName}\n👤 *Customer:* ${name}\n📱 *Phone:* ${phone}\n👥 *Group:* ${group} Person(s)\n📅 *Date:* ${date}\n💰 *Total:* ₹${total.toLocaleString('en-IN')}`;
+    const message = `🏔️ *NEW RESERVATION - ITP*\n\n📍 *Adventure:* ${activeTrekName}\n🏨 *Package:* ${activeTrekTier}\n👤 *Customer:* ${name}\n📱 *Phone:* ${phone}\n👥 *Group:* ${group} Person(s)\n📅 *Date:* ${date}\n💰 *Total:* ₹${total.toLocaleString('en-IN')}`;
 
     const waLink = `https://wa.me/${AppConfig.supportNumber}?text=${encodeURIComponent(message)}`;
     
     cloudDB.ref('itp_data/bookings').push({
-        name, trek: activeTrekName, totalPrice: total, group, phone, date, 
+        name, trek: activeTrekName, tier: activeTrekTier, totalPrice: total, group, phone, date, 
         timestamp: firebase.database.ServerValue.TIMESTAMP
     }).then(() => {
         window.open(waLink, '_blank');
@@ -277,12 +300,20 @@ function handleFormSubmission(e) {
     });
 }
 
-window.openBookingDirect = (name, price) => {
+window.reserveFromCard = (btn, title) => {
+    const card = btn.closest('.package-card');
+    const tier = card.dataset.tier || 'Standard';
+    const price = tier === 'Deluxe' ? card.dataset.deluxe : card.dataset.standard;
+    openBookingDirect(title, price, tier);
+};
+
+window.openBookingDirect = (name, price, tier) => {
     activeTrekName = name;
     activeTrekPrice = Number(price);
+    activeTrekTier = tier || "Standard";
     const modal = document.getElementById('bookingModal');
     if (modal) {
-        if(document.getElementById('trekTitleModal')) document.getElementById('trekTitleModal').innerText = name;
+        if(document.getElementById('trekTitleModal')) document.getElementById('trekTitleModal').innerText = `${name} (${activeTrekTier})`;
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
     }
@@ -291,7 +322,8 @@ window.openBookingDirect = (name, price) => {
 window.handleItineraryBooking = () => {
     const n = document.getElementById('trekTitle')?.innerText || activeTrekName;
     const p = document.getElementById('trekPrice')?.innerText || "0";
-    openBookingDirect(n, p.replace(/[^0-9]/g, ""));
+    const tier = document.querySelector('.booking-widget')?.dataset.tier || "Standard";
+    openBookingDirect(n, p.replace(/[^0-9]/g, ""), tier);
 };
 
 window.closeBooking = () => {

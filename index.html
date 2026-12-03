@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/jpeg" href="assets/LOGO.jpeg">
+    <link rel="stylesheet" href="css/tiers.css">
+    <link rel="stylesheet" href="css/reviews.css">
     <link rel="apple-touch-icon" href="assets/LOGO.jpeg">
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
@@ -83,7 +85,7 @@
         .trek-img { width: 100%; height: 280px; object-fit: cover; }
         .trek-body { padding: 30px; }
         .trek-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 12px; color: var(--p-deep); }
-        .trek-price { color: var(--p-snow); font-size: 1.6rem; font-weight: 800; }
+        .trek-price { color: var(--p-deep); font-size: 1.6rem; font-weight: 800; }
 
         .browse-all-btn {
             display: inline-flex; align-items: center; gap: 10px; background: var(--p-snow); color: var(--p-navy) !important;
@@ -268,6 +270,10 @@
 <section class="carousel-section">
     <div class="container">
         <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 20px;"align="center">Himalayan <span style="color:var(--p-gold)">Stories</span></h2>
+        <div class="slide-controls" style="justify-content:center; margin-bottom:5px;">
+            <button class="slide-nav" type="button" id="storyPrev" aria-label="Previous"><i class="fas fa-arrow-left"></i></button>
+            <button class="slide-nav" type="button" id="storyNext" aria-label="Next"><i class="fas fa-arrow-right"></i></button>
+        </div>
         <div class="carousel-container" id="itpCarousel">
             <div style="padding: 20px;">Loading Himalayan stories...</div>
         </div>
@@ -279,12 +285,12 @@
         <div class="section-kicker">The Himalayan Canvas</div>
         <h2 class="section-title">Routes & Places We Explore</h2>
         <div class="dest-grid">
-            <div class="dest-item"><img src="https://i.pinimg.com/736x/d4/9c/75/d49c75db9099cec26d8d00155d595d45.jpg" alt="Valley of Flowers"><div class="dest-info"><h3>Valley of Flowers</h3></div></div>
-            <div class="dest-item"><img src="https://i.pinimg.com/736x/0d/52/79/0d527908293be4213485f816c1a880e5.jpg" alt="Ruari Pass"><div class="dest-info"><h3>Kuari Pass</h3></div></div>
-            <div class="dest-item"><img src="https://i.pinimg.com/736x/99/31/97/993197752ec56bfa030b4ac218f4eba8.jpg" alt="Kedarnath"><div class="dest-info"><h3>Kedarnath</h3></div></div>
-            <div class="dest-item"><img src="https://cdn.travelcoffee.in/uploads/c0e5ae4d-cb6c-46ec-81a5-7d9a13c0ac00-Best_Of_Rajasthan___Jaipur__Jodhpur__Jaisalmer___Udaipur_Tour.webp" alt="Niti Valley"><div class="dest-info"><h3>Rajasthan</h3></div></div>
-            <div class="dest-item"><img src="https://i.pinimg.com/736x/1b/dd/b5/1bddb5265a067075128120302354a202.jpg" alt="Dhamar Shen Bugyal"><div class="dest-info"><h3>Himachal Pradesh</h3></div></div>
-            <div class="dest-item"><img src="https://i.pinimg.com/736x/b6/1b/20/b61b20835b9f11e97d18926b3a839aed.jpg" alt="Badrinath"><div class="dest-info"><h3>Badrinath</h3></div></div>
+            <div class="dest-item"><img src="https://i.pinimg.com/736x/d4/9c/75/d49c75db9099cec26d8d00155d595d45.jpg" alt="Valley of Flowers"><div class="dest-info"><h3>Valley of Flowers</h3><span class="dest-height"><i class="fas fa-mountain"></i> 3,505m</span></div></div>
+            <div class="dest-item"><img src="https://i.pinimg.com/736x/0d/52/79/0d527908293be4213485f816c1a880e5.jpg" alt="Ruari Pass"><div class="dest-info"><h3>Kuari Pass</h3><span class="dest-height"><i class="fas fa-mountain"></i> 3,650m</span></div></div>
+            <div class="dest-item"><img src="https://i.pinimg.com/736x/99/31/97/993197752ec56bfa030b4ac218f4eba8.jpg" alt="Kedarnath"><div class="dest-info"><h3>Kedarnath</h3><span class="dest-height"><i class="fas fa-mountain"></i> 3,583m</span></div></div>
+            <div class="dest-item"><img src="https://cdn.travelcoffee.in/uploads/c0e5ae4d-cb6c-46ec-81a5-7d9a13c0ac00-Best_Of_Rajasthan___Jaipur__Jodhpur__Jaisalmer___Udaipur_Tour.webp" alt="Niti Valley"><div class="dest-info"><h3>Rajasthan</h3><span class="dest-height"><i class="fas fa-mountain"></i> Highest point 1,722m</span></div></div>
+            <div class="dest-item"><img src="https://i.pinimg.com/736x/1b/dd/b5/1bddb5265a067075128120302354a202.jpg" alt="Dhamar Shen Bugyal"><div class="dest-info"><h3>Himachal Pradesh</h3><span class="dest-height"><i class="fas fa-mountain"></i> Highest peak 6,816m</span></div></div>
+            <div class="dest-item"><img src="https://i.pinimg.com/736x/b6/1b/20/b61b20835b9f11e97d18926b3a839aed.jpg" alt="Badrinath"><div class="dest-info"><h3>Badrinath</h3><span class="dest-height"><i class="fas fa-mountain"></i> 3,133m</span></div></div>
         </div>
     </div>
 </section>
@@ -327,12 +333,12 @@
 <section class="testimonial-section">
     <div class="container">
         <div class="section-kicker">Trekkers' Words</div>
-        <h2 class="section-title">Experiences from the Trail</h2>
-        <div class="testimonial-grid">
+        <h2 class="section-title" style="margin-bottom:0;">Experiences from the Trail</h2>
+        <div id="reviewsHome"><div class="testimonial-grid">
             <div class="testimonial"><p>“A memorable Himalayan experience with thoughtful local guidance.”</p><strong>Priya S.</strong><span>Mumbai</span></div>
             <div class="testimonial"><p>“The journey felt personal, well planned and connected to the mountains.”</p><strong>Rajan & Meena K.</strong><span>Pune</span></div>
             <div class="testimonial"><p>“Great local perspective and a genuinely immersive trekking experience.”</p><strong>Arjun T.</strong><span>Bangalore</span></div>
-        </div>
+        </div></div>
     </div>
 </section>
 
@@ -398,6 +404,8 @@
     </div>
 </footer>
 
+<script src="js/tiers.js"></script>
+<script src="js/reviews.js"></script>
 <script>
     window.addEventListener('scroll', () => {
         const nav = document.getElementById('navbar');
@@ -446,14 +454,19 @@
             if(data) {
                 Object.keys(data).reverse().forEach(id => {
                     const trek = data[id];
+                    const pr = itpPrices(trek);
                     display.innerHTML += `
-                        <div class="trek-card">
-                            <img src="${trek.img || 'assets/LOGO.jpeg'}" class="trek-img">
+                        <div class="trek-card tier-card" data-tier="Standard" data-standard="${pr.standard}" data-deluxe="${pr.deluxe}">
+                            <div style="position:relative;">
+                                <img src="${trek.img || 'assets/LOGO.jpeg'}" class="trek-img" style="display:block;">
+                                ${itpAltChip(trek).replace('class="alt-chip"', 'class="alt-chip card-alt"')}
+                            </div>
                             <div class="trek-body">
                                 <h3 class="trek-title">${trek.title}</h3>
-                                <div style="display:flex; justify-content:space-between; align-items:center;">
-                                    <div class="trek-price">₹${Number(trek.price).toLocaleString('en-IN')}</div>
-                                    <a href="itinerary.html?id=${id}" class="btn-primary" style="padding:10px 20px; font-size:0.85rem; border-radius:8px;">Plan Journey</a>
+                                ${itpTierToggle()}
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px;">
+                                    <div class="trek-price"><span class="tier-price">₹${pr.standard.toLocaleString('en-IN')}</span></div>
+                                    <a href="itinerary.html?id=${id}" data-tier-link class="btn-primary" style="padding:10px 20px; font-size:0.85rem; border-radius:8px;">Plan Journey</a>
                                 </div>
                             </div>
                         </div>`;
@@ -467,8 +480,13 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
+        const car = document.getElementById('itpCarousel');
+        const stepBy = () => { const f = car.querySelector('.carousel-item'); return f ? f.getBoundingClientRect().width + 20 : 320; };
+        document.getElementById('storyPrev').addEventListener('click', () => car.scrollBy({ left: -stepBy(), behavior: 'smooth' }));
+        document.getElementById('storyNext').addEventListener('click', () => car.scrollBy({ left: stepBy(), behavior: 'smooth' }));
         loadTrendingTreks();
         loadCarousel();
+        HimReviews.mount('#reviewsHome', { mode: 'home' });
     });
 </script>
 </body>
